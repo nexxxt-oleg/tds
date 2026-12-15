@@ -9658,3 +9658,9 @@ textarea.form-control {
   }
 }
 
+.custom-checkbox.custom-checkbox--disabled {
+  cursor: not-allowed;
+  .custom-checkbox__text {
+    opacity: 0.5;
+  }
+}
