@@ -1,16 +1,16 @@
-@import 'fonts';
-@import 'reboot';
-@import "mixins";
-//@import "air-datepicker";
-@import 'index';
-//@import './hamburgers/_base';
-@import 'hamburgers';
-@import 'nouislider';
-@import 'simple-scrollbar';
-@import 'choices';
-@import 'compare';
+@use 'fonts';
+@use 'reboot';
+@use "mixins";
+//@use "air-datepicker";
+@use 'index';
+//@use './hamburgers/_base';
+@use 'hamburgers';
+@use 'nouislider';
+@use 'simple-scrollbar';
+@use 'choices';
+@use 'compare';
 
 
 
-@import 'mobile';
-@import 'print';
+@use 'mobile';
+@use 'print';

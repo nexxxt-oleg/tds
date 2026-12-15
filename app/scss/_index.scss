@@ -2451,7 +2451,7 @@ h1 {
     color: #8a8a8a;
     font-size: 14px;
     line-height: 18px;
-    padding-bottom: 5px;
+    padding-bottom: 12px;
   }
 
   &__list {
@@ -2478,7 +2478,7 @@ h1 {
       position: relative;
       font-size: 14px;
       line-height: 18px;
-      padding-bottom: 5px;
+      padding-bottom: 12px;
 
       &::after {
         content: '';
@@ -9605,6 +9605,55 @@ textarea.form-control {
       min-width: 249px;
       justify-content: center;
       text-transform: uppercase;
+    }
+  }
+}
+
+.filter-top-link {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-bottom: 30px;
+  &__list {
+    padding-right: 160px;
+    position: relative;
+    .more-text2 {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 160px !important;
+      display: flex !important;
+      justify-content: flex-end;
+      .link-more2 {
+        display: inline-flex;
+        align-items: center;
+        height: 30px;
+        padding: 5px 15px;
+        color: #fff;
+        font-size: 13px;
+        background-color: #484848;
+        border-radius: 15px;
+        margin-left: auto;
+        gap: 10px;
+        .rotate {
+          transform: rotate(180deg);
+        }
+      }
+    }
+  }
+  .filter-active {
+    padding-top: 0 !important;
+  }
+
+  .catalog-links-top {
+    padding-bottom: 0 !important;
+    a {
+      color: #484848;
+      background: #fff;
+      border: 1px solid #ad2125;
+      &:hover {
+        color: #ad2125;
+      }
     }
   }
 }
