@@ -614,7 +614,7 @@
         </div>
     </div>
 
-    <div class="row cart-body position-relative z-2">
+    <div class="row cart-body position-relative z-2" id="catalogSb">
         <div class="col-lg-8 col-xxl-9">
 
             <div class="accordion-collapse collapse" id="excel">
@@ -1683,54 +1683,58 @@
 
 
         </div>
-        <div class="col-lg-4 col-xxl-3">
-            <div class="cart-sidebar">
-                <div class="cart-sidebar__info">
-                    <span>В вашей корзине:</span>
-                    <span>5</span>
-                </div>
-                <div class="cart-sidebar__info">
-                    <span>Общий вес:</span>
-                    <span>0 кг</span>
-                </div>
-                <div class="cart-sidebar__info">
-                    <span>Сумма:</span>
-                    <span>1 000 000,00 руб.</span>
-                </div>
-                <div class="cart-sidebar__promo promo">
-                    <div class="promo__wrap promo__wrap--select">
-                        <div class="promo__caption">Вам доступен промокод:</div>
-                        <div class="promo__text">
-                            <span class="promo__var">44444444</span>, <span class="promo__var">88888888</span>
+        <div class="col-lg-4 col-xxl-3 main-content__left mw-100">
+            <div class="sidebar__inner theiaStickySidebar">
+                <div class="cart-sidebar">
+                    <div class="cart-sidebar__info">
+                        <span>В вашей корзине:</span>
+                        <span>5</span>
+                    </div>
+                    <div class="cart-sidebar__info">
+                        <span>Общий вес:</span>
+                        <span>0 кг</span>
+                    </div>
+                    <div class="cart-sidebar__info">
+                        <span>Сумма:</span>
+                        <span>1 000 000,00 руб.</span>
+                    </div>
+                    <div class="cart-sidebar__promo promo">
+                        <div class="promo__wrap promo__wrap--select">
+                            <div class="promo__caption">Вам доступен промокод:</div>
+                            <div class="promo__text">
+                                <span class="promo__var">44444444</span>, <span class="promo__var">88888888</span>
+                            </div>
+                        </div>
+                        <div class="promo__btn">
+                            <button class="btn btn btn--silver w-100">Применить промокод</button>
                         </div>
                     </div>
-                    <div class="promo__btn">
-                        <button class="btn btn btn--silver w-100">Применить промокод</button>
+                    <div class="cart-sidebar__itog">
+                        <div class="cart-sidebar__itog__label">
+                            Итого:
+                        </div>
+                        <div class="cart-sidebar__itog__price">
+                            <span class="cost">1 000 000.00 руб.</span>
+                        </div>
                     </div>
-                </div>
-                <div class="cart-sidebar__itog">
-                    <div class="cart-sidebar__itog__label">
-                        Итого:
-                    </div>
-                    <div class="cart-sidebar__itog__price">
-                        <span class="cost">1 000 000.00 руб.</span>
-                    </div>
-                </div>
-                <div class="cart-sidebar__footer">
-                    <div class="cart-sidebar__footer__alert">
-                        <span class="cart-sidebar__footer__alert__red">Внимание!</span> У вас есть <br>неподтвержденный товар.<br>
-                        <a href="">Посмотреть неподтвержденные позиции</a>
-                    </div>
-                    <div class="cart-sidebar__footer__order-add">
-                        <label class="btn-checkbox">
-                            <input type="checkbox" name="product_all" value="all">
-                            <span>ПОДТВЕРДИТЬ ВСЕ</span>
-                        </label>
-                    </div>
+                    <div class="cart-sidebar__footer">
+                        <div class="cart-sidebar__footer__alert">
+                            <span class="cart-sidebar__footer__alert__red">Внимание!</span> У вас есть <br>неподтвержденный
+                            товар.<br>
+                            <a href="">Посмотреть неподтвержденные позиции</a>
+                        </div>
+                        <div class="cart-sidebar__footer__order-add">
+                            <label class="btn-checkbox">
+                                <input type="checkbox" name="product_all" value="all">
+                                <span>ПОДТВЕРДИТЬ ВСЕ</span>
+                            </label>
+                        </div>
 
-                    <button class="btn btn--red w-100 text-uppercase" disabled>ОФОРМИТЬ ЗАКАЗ</button>
+                        <button class="btn btn--red w-100 text-uppercase" disabled>ОФОРМИТЬ ЗАКАЗ</button>
+                    </div>
                 </div>
             </div>
+            <!--
             <div class="cart-sidebar">
                 <div class="cart-sidebar__info">
                     <span>В вашей корзине:</span>
@@ -1889,6 +1893,7 @@
                     при заказе на физ. лицо <a href="">Подробнее</a>
                 </div>
             </div>
+            -->
         </div>
     </div>
     <div class="cart-footer position-relative z-1">
@@ -3499,8 +3504,6 @@
                 item.parentNode.classList.remove('active_set');
             });
         });
-
-
 
 
         let el = document.getElementById('mobSearchRes');
