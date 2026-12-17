@@ -526,6 +526,11 @@
 }
 
 @media screen and (max-width: 991px) {
+  .cart-body {
+    .main-content__left {
+      height: auto !important;
+    }
+  }
   .lk-orders__item__col5  {
     display: block !important;
     width: calc(100% - 400px);
