@@ -215,25 +215,43 @@
             <div class="col-lg-8 col-xxl-7 fpad30">
                 <div class="row d-block">
                     <div class="col-lg-7 float-lg-start">
-                        <div class="d-flex align-items-center fpad30">
+                        <div class="d-flex align-items-center fpad30 gap-15">
                             <div class="product-page__brand">
                                 <img class="lazy"
                                      src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
                                      data-src="./images/dist/brand1.png" alt="">
                             </div>
                             <div class="product-page__top-prop">
-                                <dl class="d-flex align-items-center product-page__top-prop__row">
-                                    <dd>
-                                        Код:
-                                    </dd>
-                                    <dt>20050133</dt>
-                                </dl>
-                                <dl class="d-flex align-items-center product-page__top-prop__row">
-                                    <dd>
-                                        Артикул:
-                                    </dd>
-                                    <dt>2612/P</dt>
-                                </dl>
+                                <div>
+                                    <div class="copy-btn " data-clipboard-demo data-clipboard-text="20050133">
+
+                                        <svg width="13" height="13" class="me-2">
+                                            <use xlink:href="#svg-clipboard"></use>
+                                        </svg>
+
+                                        <dl class="d-flex align-items-center product-page__top-prop__row">
+                                            <dd>
+                                                Код:
+                                            </dd>
+                                            <dt>20050133</dt>
+                                        </dl>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="copy-btn" data-clipboard-demo data-clipboard-text="2612/P">
+
+                                        <svg width="13" height="13" class="me-2 color-red">
+                                            <use xlink:href="#svg-clipboard"></use>
+                                        </svg>
+
+                                        <dl class="d-flex align-items-center product-page__top-prop__row">
+                                            <dd>
+                                                Артикул:
+                                            </dd>
+                                            <dt>2612/P</dt>
+                                        </dl>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                         <div class="product-page__offers">
@@ -369,7 +387,9 @@
                                         </div>
                                     </div>
                                     <div class="card-product__box-btn__col-bay">
-                                        <button data-bs-toggle="offcanvas" data-bs-target="#addToCart"  class="btn btn--red w-100 ps-1 pe-1">В КОРЗИНУ</button>
+                                        <button data-bs-toggle="offcanvas" data-bs-target="#addToCart"
+                                                class="btn btn--red w-100 ps-1 pe-1">В КОРЗИНУ
+                                        </button>
                                     </div>
                                 </div>
                                 <ul class="nav justify-content-between product-page__box-price__footer">
@@ -1327,7 +1347,7 @@
 </div>
 
 
-<div class="offcanvas offcanvas--addcart offcanvas-end" tabindex="-1" id="addToCart" >
+<div class="offcanvas offcanvas--addcart offcanvas-end" tabindex="-1" id="addToCart">
     <div class="offcanvas-body position-relative ">
         <div class="offcanvas-header">
             <div class="offcanvas-header__title">Товар добавлен в корзину</div>
@@ -1369,7 +1389,7 @@
         <div class="set-modal">
             <div class="set-modal__title">Комплектующие, необходимые для монтажа</div>
             <div class="set-modal__filter">
-                <button  class="complete-set__filter__item">
+                <button class="complete-set__filter__item">
                     Блок питания
                 </button>
                 <a href="" class="complete-set__filter__item active">
@@ -1405,7 +1425,7 @@
 </div>
 
 
-<div class="offcanvas offcanvas--sharing offcanvas-bottom " tabindex="-1" id="mobSharing" >
+<div class="offcanvas offcanvas--sharing offcanvas-bottom " tabindex="-1" id="mobSharing">
     <div class="offcanvas-body position-relative p-0 overflow-visible">
         <button type="button" class="offcanvas-close" data-bs-dismiss="offcanvas" aria-label="Close">
             <svg width="16" height="16">
