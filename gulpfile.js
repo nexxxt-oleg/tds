@@ -85,7 +85,10 @@ function scripts() {
 function styles() {
 	return src([`app/scss/*.*`, `!app/styles/${preprocessor}/_*.*`])
 		.pipe(eval(`${preprocessor}glob`)())
-		.pipe(eval(preprocessor)({ 'include css': true }))
+		.pipe(eval(preprocessor)({
+			'include css': true,
+			silenceDeprecations: ['legacy-js-api'], // временно скрываем предупреждение
+		}))
 		.pipe(postCss([
 			autoprefixer({ grid: 'autoplace' }),
 			cssnano({ preset: ['default', { discardComments: { removeAll: true } }] })
