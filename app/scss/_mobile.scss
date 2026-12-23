@@ -1531,6 +1531,11 @@
 }
 
 @media screen and (max-width: 768px) {
+  .lk-sidebar-info {
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+  }
   .banner-catalog-top {
 
     &__wrap {

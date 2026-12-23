@@ -11,7 +11,7 @@
                 <div class="user-cabinet__navigation swiper overflow-visible" id="mobNavCabinet">
                     <div class="swiper-wrapper">
                         <div class="swiper-slide">
-                            <a href="/personal/" >Новости</a>
+                            <a href="/personal/">Новости</a>
                         </div>
                         <div class="swiper-slide">
                             <a href="/personal/order/">Мои заказы</a>
@@ -30,6 +30,80 @@
                         </div>
                     </div>
 
+                </div>
+            </div>
+
+            <div class="lk-sidebar-info">
+                <div class="lk-sidebar-info__item">
+                    <div class="lk-sidebar-info__item__ico">
+                        <img src="./images/dist/lk-ico1.svg" width="24" height="24" loading="lazy" alt="">
+                    </div>
+                    <div class="lk-sidebar-info__item__desc">
+                        <div class="lk-sidebar-info__item__label">
+                            Вы зарегистрированы как:
+                        </div>
+                        <div class="lk-sidebar-info__item__text">
+                            Физическое лицо
+                        </div>
+                    </div>
+                </div>
+                <div class="lk-sidebar-info__item">
+                    <div class="lk-sidebar-info__item__ico">
+                        <img src="./images/dist/lk-ico2.svg" width="24" height="24" loading="lazy" alt="">
+                    </div>
+                    <div class="lk-sidebar-info__item__desc">
+                        <div class="lk-sidebar-info__item__label">
+                            Ваша скидка:
+                        </div>
+                        <div class="lk-sidebar-info__item__text">
+                            Розница
+                        </div>
+                    </div>
+                    <div class="lk-sidebar-info__item__right">
+                        <span class="btn btn--link ms-2"
+                              tabindex="0"
+                              data-bs-toggle="tooltip"
+                              data-bs-placement="top"
+                              data-bs-html="true"
+                              data-bs-trigger="click"
+                              data-bs-custom-class="custom-tooltip"
+                              data-bs-title='<div class="tooltip-close-wrap"><span class="tooltip-close-btn"></span>Текст Текст Текст </div>'>
+                                <svg width="16" height="16">
+                                    <use xlink:href="#svg-info"></use>
+                                </svg>
+                            </span>
+                    </div>
+                </div>
+                <div class="lk-sidebar-info__item align-items-start">
+                    <div class="lk-sidebar-info__item__ico">
+                        <img src="./images/dist/lk-ico3.svg" width="24" height="24" loading="lazy" alt="">
+                    </div>
+                    <div class="lk-sidebar-info__item__desc">
+                        <div class="lk-sidebar-info__item__label">
+                            Ваш менеджер:
+                        </div>
+                        <div class="lk-sidebar-info__item__text">
+                            Космодемьянская
+                            Александра Анатольевна
+                        </div>
+                        <a href="tel:+74955101510" class="lk-sidebar-info__item__phone">+7 495 510-15-10</a>
+                        <a href="mailto:manager@tdserver.ru"
+                           class="lk-sidebar-info__item__email">manager@tdserver.ru</a>
+                        <ul class="nav lk-sidebar-info__item__soc">
+                            <li>
+                                <a href="" target="_blank">
+                                    <svg width="16" height="14">
+                                        <use xlink:href="#svg-telegram"/>
+                                    </svg>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="" target="_blank">
+                                    <img src="./images/dist/max.svg" width="16" height="16" alt="">
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </div>
@@ -137,7 +211,8 @@
                                                     </span>
                                                 </div>
                                                 <div class="modal__form-inp__pass">
-                                                    <input id="NEW_PASSWORD_CONFIRM" type="password" name="NEW_PASSWORD_CONFIRM"
+                                                    <input id="NEW_PASSWORD_CONFIRM" type="password"
+                                                           name="NEW_PASSWORD_CONFIRM"
                                                            class="form-control"
                                                            required autocomplete="off">
                                                     <div class="js-pass modal__form-inp__pass__ico"
@@ -149,7 +224,8 @@
                                                 </div>
 
                                             </div>
-                                            <button name="save" value="Сохранить" class="p-personal__submit btn btn--red w-100 text-uppercase"
+                                            <button name="save" value="Сохранить"
+                                                    class="p-personal__submit btn btn--red w-100 text-uppercase"
                                                     type="submit">
                                                 Сменить пароль
                                             </button>
