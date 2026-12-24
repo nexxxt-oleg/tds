@@ -10047,3 +10047,8 @@ overflow: hidden;
     }
   }
 }
+.card-product__top-attr__col2  dt {
+  overflow-wrap: break-word;
+  width: calc(100% - 53px);
+  word-break: break-all;
+}
