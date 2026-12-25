@@ -11,6 +11,17 @@
 }
 
 @media screen and (max-width: 1399px) {
+  .header__top__nav li:not(:last-child) {
+    padding-right: 15px;
+  }
+  .header__top__right {
+    width: 300px;
+  }
+  .modal__body__tabs .nav-link {
+    font-size: 14px;
+    padding-left: 5px;
+    padding-right: 5px;
+  }
   .header__city {
     margin-left: 15px;
   }
@@ -115,6 +126,10 @@
 }
 
 @media screen and (max-width: 1199px) {
+  .modal-fullscreen .modal-content {
+    padding-left: 30px;
+    padding-right: 30px;
+  }
   .banner-catalog-top__btn {
     flex-direction: column;
   }
@@ -526,6 +541,17 @@
 }
 
 @media screen and (max-width: 991px) {
+  .btn-close3 {
+    right: 20px;
+  }
+  .modal-fullscreen__wrap:before,
+  .modal-fullscreen__wrap:after {
+    display: none;
+  }
+  .modal-fullscreen__wrap,
+  .modal-fullscreen__card .modal-content {
+    height: auto;
+  }
   .cart-body {
     .main-content__left {
       height: auto !important;
@@ -1531,6 +1557,36 @@
 }
 
 @media screen and (max-width: 768px) {
+  .soc-btn {
+    .soc-btn__text {
+      padding-left: 0;
+      flex-grow: 1;
+      text-align: center;
+    }
+  }
+  .modal__body__tabs {
+    margin-bottom: 15px;
+    padding: 6px;
+  }
+  .modal-backdrop.show {
+    background: #fff;
+    opacity: 1;
+  }
+  .modal-fullscreen__wrap {
+    background: transparent;
+    .container {
+      padding-left: 0;
+      padding-right: 0;
+    }
+  }
+  .modal__body__tabs li {
+    width: auto;
+  }
+  .modal__body__tabs .nav-link {
+    white-space: nowrap;
+    height: 28px;
+    font-size: 12px;
+  }
   .lk-sidebar-info {
     padding: 15px;
     margin-bottom: 15px;
@@ -1569,6 +1625,13 @@
   }
   .modal__header {
     padding-bottom: 15px;
+  }
+  .modal-fullscreen__card {
+    .modal-content {
+      position: relative;
+      z-index: 11;
+      padding-top: 20px;
+    }
   }
   .modal__header-mob {
     display: flex;

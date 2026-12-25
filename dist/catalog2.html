@@ -183,7 +183,7 @@
                     </div>
 
                     <div class="header__mob-cabinet">
-                        <a href="">
+                        <a href="" data-bs-toggle="modal" data-bs-target="#authModal">
                             <svg width="18" height="18">
                                 <use xlink:href="#svg-cabinet2"></use>
                             </svg>
@@ -3159,7 +3159,7 @@
                                 </div>
                             </div>
                             <div class="modal-content">
-                                <div class="modal__header d-none d-lg-flex">
+                                <div class="modal__header d-none d-md-flex">
                                     <div class="modal__logo">
                                         <img src="images/dist/logo.svg" loading="lazy" alt="" width="192" height="49">
                                     </div>
@@ -3172,17 +3172,21 @@
                                 <div class="modal__body">
                                     <ul class="nav modal__body__tabs">
                                         <li>
-                                            <a href="" class="nav-link active"
+                                            <a id="tabAuthModal" href="#modal_tab1" data-bs-toggle="tab"
+                                               data-bs-target="#modal_tab1"
+                                               class="nav-link active"
                                             >Войти
                                             </a>
                                         </li>
                                         <li>
-                                            <a href="#" class="nav-link">
+                                            <a href="#modal_tab2" class="nav-link" data-bs-toggle="tab"
+                                               data-bs-target="#modal_tab2">
                                                 Войти по коду
                                             </a>
                                         </li>
                                         <li>
-                                            <a href="#" class="nav-link">
+                                            <a href="#modal_tab3" class="nav-link" data-bs-toggle="tab"
+                                               data-bs-target="#modal_tab3">
                                                 Регистрация
                                             </a>
                                         </li>
@@ -3211,7 +3215,11 @@
                                                         </div>
                                                     </div>
                                                 </div>
-                                                <div class="fpad15">
+                                                <div class="fpad15 d-flex align-items-center justify-content-between">
+                                                    <label class="custom-checkbox custom-checkbox--v2">
+                                                        <input type="checkbox" name="enter" value="1">
+                                                        <span class="custom-checkbox__text">Запомнить меня</span>
+                                                    </label>
                                                     <a href="#recoveredPassModal" data-bs-toggle="modal"
                                                        data-bs-target="#recoveredPassModal"
                                                        data-bs-dismiss="modal">Забыли пароль?</a>
@@ -3240,12 +3248,150 @@
                                                     </span>
                                                 </a>
                                             </div>
-                                            <div class="modal__body__ps">
-                                                <p>Продолжая авторизацию, вы принимаете условия <a href="" target="_blank">Пользовательского соглашения</a> и соглашаетесь с
-                                                <a href="" target="_blank">Политикой конфиденциальности</a>.</p>
+                                        </div>
+                                        <div class="tab-pane fade" id="modal_tab2">
+                                            <div id="authCode" class="auth-code">
+                                                <!-- ============ ШАГ 1: почта ============ -->
+                                                <section class="step" id="stepEmail">
+                                                    <div class="modal__form-top-text">
+                                                        Укажите адрес электронной почты, и мы отправим на него код для
+                                                        входа в личный кабинет. Пароль не потребуется.
+                                                    </div>
+
+                                                    <form id="emailForm" novalidate>
+                                                        <div class="modal__form-inp">
+                                                            <label for="emailInput">
+                                                                Введите свой E-mail
+                                                            </label>
+                                                            <input
+                                                                    class="form-control"
+                                                                    required
+                                                                    type="email"
+                                                                    id="emailInput"
+                                                                    autocomplete="email"
+                                                                    spellcheck="false"
+                                                                    autocapitalize="off"
+                                                            >
+                                                            <div class="modal__form-inp__error hidden" id="emailError">
+                                                                Укажите E-mail
+                                                            </div>
+                                                        </div>
+                                                        <div class="fpad15">
+                                                            <button type="submit"
+                                                                    class="btn btn--red w-100 text-uppercase"
+                                                                    id="emailSubmitBtn">
+                                                                Получить код
+                                                            </button>
+                                                        </div>
+                                                        <div class="position-relative">
+                                                            <label class="custom-checkbox custom-checkbox--v2"
+                                                                   id="agreeField">
+                                                                <input type="checkbox" name="enter2" value="1"
+                                                                       id="agreeCheckbox">
+                                                                <span class="custom-checkbox__text">
+                                                                    Продолжая авторизацию, вы принимаете условия <a
+                                                                        href="" target="_blank">Пользовательского соглашения</a> и соглашаетесь с <a
+                                                                        href="" target="_blank">Политикой конфиденциальности</a>.
+                                                                </span>
+                                                            </label>
+                                                            <div class="modal__form-inp__error hidden" id="agreeError">
+                                                                Необходимо принять условия
+                                                            </div>
+                                                        </div>
+                                                    </form>
+
+                                                    <div class="status" id="emailStatus"></div>
+                                                </section>
+
+                                                <!-- ============ ШАГ 2: код ============ -->
+                                                <section class="step hidden" id="stepCode">
+                                                    <div class="modal__form-top-text text-center">
+                                                        Укажите код из e-mail, <br>отправленный на<br> <span
+                                                            id="emailDisplay"></span>
+                                                    </div>
+
+
+                                                    <div class="code-inputs" id="codeInputs">
+                                                        <input name="code_0" class="form-control" type="text" inputmode="numeric"
+                                                               autocomplete="one-time-code" data-index="0">
+                                                        <input name="code_1" class="form-control" type="text" inputmode="numeric"
+                                                               data-index="1">
+                                                        <input name="code_2" class="form-control" type="text" inputmode="numeric"
+                                                               data-index="2">
+                                                        <input name="code_3" class="form-control" type="text" inputmode="numeric"
+                                                               data-index="3">
+                                                        <input name="code_4" class="form-control" type="text" inputmode="numeric"
+                                                               data-index="4">
+                                                        <input name="code_5" class="form-control" t type="text" inputmode="numeric"
+                                                               data-index="5">
+                                                    </div>
+                                                    <div class="status-code" id="codeStatus"></div>
+
+                                                        <!-- Таймер над кнопкой повтора -->
+                                                        <div class="timer hidden" id="timerBox">
+                                                            <span class="timer-value"
+                                                                  id="timerValue">0:45</span>
+                                                        </div>
+
+                                                        <button type="button"
+                                                                class="resend-btn btn btn--red w-100 text-uppercase"
+                                                                id="resendBtn"
+                                                                disabled>
+                                                            Отправить код ещё раз
+                                                        </button>
+
+                                                    <div class="text-center tpad30">
+                                                        <span class="link-btn back-btn" id="changeEmailBtn">
+                                                            Изменить E-mail
+                                                        </span>
+                                                    </div>
+                                                </section>
                                             </div>
                                         </div>
-
+                                        <div class="tab-pane fade" id="modal_tab3">
+                                            <div class="modal__form-top-text">
+                                                Создайте аккаунт в ТД «Сервер»
+                                            </div>
+                                            <p class="fs-14">Получайте доступ к заказам, персональным ценам, истории покупок и специальным предложениям.</p>
+                                            <div class="reg-prim">
+                                                <div class="reg-prim__item">
+                                                    <div class="reg-prim__item__ico">
+                                                        <svg width="24" height="24" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 24 24">
+                                                            <path fill="#ad2125" d="M16,11.5c0,.83-.67,1.5-1.5,1.5s-1.5-.67-1.5-1.5.67-1.5,1.5-1.5,1.5.67,1.5,1.5M19,11.5c0,.83.67,1.5,1.5,1.5s1.5-.67,1.5-1.5-.67-1.5-1.5-1.5-1.5.67-1.5,1.5M10,1c0-.55.45-1,1-1h.32c1.29,0,2.41.82,2.83,2h7.85c.64,0,1.23.3,1.61.82.38.52.49,1.17.3,1.78l-.72,2.3c-.39,1.26-1.54,2.1-2.86,2.1h-4.43c-1.46,0-2.71-1.05-2.96-2.49l-.64-3.68c-.08-.48-.5-.83-.99-.83h-.32c-.55,0-1-.45-1-1h0ZM14.53,4l.38,2.17c.08.48.5.83.98.83h4.43c.44,0,.82-.28.95-.7l.72-2.3h-7.46ZM23,14c-.55,0-1,.45-1,1,0,1.65-1.35,3-3,3H5c-1.65,0-3-1.35-3-3V7c0-1.65,1.35-3,3-3h3c.55,0,1-.45,1-1s-.45-1-1-1h-3C2.24,2,0,4.24,0,7v8c0,2.76,2.24,5,5,5h6v2h-4c-.55,0-1,.45-1,1s.45,1,1,1h10c.55,0,1-.45,1-1s-.45-1-1-1h-4v-2h6c2.76,0,5-2.24,5-5,0-.55-.45-1-1-1"/>
+                                                        </svg>
+                                                    </div>
+                                                    <div class="reg-prim__item__text">
+                                                        Удобное оформление заказов
+                                                    </div>
+                                                </div>
+                                                <div class="reg-prim__item">
+                                                    <div class="reg-prim__item__ico">
+                                                        <svg width="24" height="20" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 414.17">
+                                                            <path fill="#ad2125" d="M448,414.17H64C28.65,414.17,0,385.51,0,350.17V0l128,128L256,0l128,128L512,0v350.16c0,35.35-28.65,64-64,64M42.67,103v247.17c0,11.78,9.55,21.33,21.33,21.33h384c11.78,0,21.33-9.55,21.33-21.33V103l-85.33,85.33L256,60.33l-128,128L42.67,103Z"/>
+                                                        </svg>
+                                                    </div>
+                                                    <div class="reg-prim__item__text">
+                                                        Персональные условия сотрудничества
+                                                    </div>
+                                                </div>
+                                                <div class="reg-prim__item">
+                                                    <div class="reg-prim__item__ico">
+                                                        <svg width="24" height="24" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 511.97 511.92">
+                                                            <path fill="#ad2125" d="M503.72,145.79l-28.84-60.29c-7.45-15.57-21.12-27.65-37.5-33.11L303.03,7.62c-30.46-10.15-64-10.15-94.46,0L74.25,52.4c-16.4,5.46-30.08,17.56-37.52,33.15l-27.43,57.75c-10.18,16.9-12.1,37.16-5.27,55.66,6.59,17.92,20.57,31.79,38.44,38.32l-.11,134.7c-.04,46.04,29.27,86.74,72.92,101.29l93.12,31.04c15.23,5.08,31.23,7.62,47.23,7.62s32-2.54,47.23-7.62l93.21-31.08c43.58-14.53,72.9-55.15,72.94-101.1l.11-134.83c18.05-6.34,32.17-20.18,38.81-38.19,6.76-18.3,4.86-38.38-4.22-53.31h.02ZM222.07,48.11c21.76-7.25,45.72-7.25,67.46,0l90.62,30.21-124.2,41.6-124.46-41.6,90.58-30.19v-.02ZM46.82,163.5l28.31-59.35c1.02.53,150.55,50.62,150.55,50.62l-34.58,69.5c-5.1,8.49-15.68,12.42-25.02,9.26l-108.39-36.12c-6.34-2.11-11.31-6.93-13.63-13.2-2.32-6.27-1.66-13.14,2.75-20.69l.02-.02ZM128.76,432.79c-26.2-8.73-43.78-33.15-43.76-60.76l.11-120.49,67.46,22.48c28.67,9.56,59.56-1.86,75.93-29.25l5.93-11.88-.11,234.26c-4.2-.85-8.34-1.94-12.39-3.31l-93.14-31.04-.02-.02ZM382.56,432.77l-93.23,31.08c-4.05,1.34-8.19,2.45-12.4,3.31l.11-234.56,6.81,13.65c11.86,19.8,32.68,31.12,54.63,31.12,6.81,0,13.72-1.09,20.48-3.35l67.43-22.46-.11,120.55c0,27.56-17.62,51.95-43.78,60.67l.04-.02ZM467.9,184.36c-2.24,6.08-7.06,10.75-13.21,12.8l-109.18,36.39c-9.34,3.14-19.93-.75-24.23-7.79l-35.31-70.89s149.46-50.15,150.49-50.71l29.72,61.89c3.35,5.57,3.97,12.24,1.73,18.33v-.02Z"/>
+                                                        </svg>
+                                                    </div>
+                                                    <div class="reg-prim__item__text">
+                                                        История покупок и заказов
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <a href=""  class="btn btn--red w-100 text-uppercase">
+                                                Зарегистрироваться
+                                            </a>
+                                            <div class="tpad20">
+                                                <button onclick="document.getElementById('tabAuthModal').click()" class="btn btn--border2 w-100 text-uppercase">У меня уже есть аккаунт</button>
+                                            </div>
+                                        </div>
                                     </div>
 
                                 </div>
@@ -4121,6 +4267,7 @@
 <script src="js/vendor.min.js"></script>
 <script src="js/clipboard.min.js"></script>
 <script src="js/app.min.js"></script>
+<script src="js/reg.min.js"></script>
 </body>
 </html>
 
